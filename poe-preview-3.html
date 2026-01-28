@@ -1,0 +1,517 @@
+<!DOCTYPE html><html><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta http-equiv="x-dns-prefetch-control" content="off"><script src="https://puc.poecdn.net/authenticated_preview_page/standard.3ef2c256959faf5a756d.js"></script>
+    <meta charset="utf-8">
+    <title>Poe</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/disableWebRTC.9710cebe07429a9e8e06.js"></script><meta name="x-poe-allow-downloads" content="true"><meta name="x-poe-datastore-behavior" content="disabled"><script src="https://puc.poecdn.net/authenticated_preview_page/tw.b9024aecac666455e183.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/deps.faccd16000d314dc16d5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/exports.b0f0f482cdeb5302b0b9.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/renderer.75c73ae6b4235f62945a.js"></script><script>Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _react = require('react'); var _react2 = _interopRequireDefault(_react);
+
+
+
+
+
+var _lucidereact = require('lucide-react');
+
+
+var _recharts = require('recharts');
+var _framermotion = require('framer-motion');
+
+const CharacterStoryApp = () => {
+  const [step, setStep] = _react.useState.call(void 0, 1);
+  const [isGenerating, setIsGenerating] = _react.useState.call(void 0, false);
+  const [genre, setGenre] = _react.useState.call(void 0, 'fantasy');
+  const [character, setCharacter] = _react.useState.call(void 0, {
+    name: '',
+    role: '',
+    traits: [],
+    stats: [
+      { subject: '力量', A: 60 },
+      { subject: '智慧', A: 60 },
+      { subject: '勇氣', A: 60 },
+      { subject: '速度', A: 60 },
+      { subject: '魅力', A: 60 },
+    ],
+    story: {
+      beginning: '',
+      middle: '',
+      climax: '',
+      end: ''
+    }
+  });
+
+  const traitOptions = ['勇敢', '聰明', '幽默', '冷靜', '善良', '神秘', '衝動', '謹慎', '樂觀', '毒舌'];
+  
+  const genres = [
+    { id: 'fantasy', name: '奇幻冒險', icon: _react2.default.createElement(_lucidereact.Sword, { className: "w-4 h-4" ,} ), color: 'from-blue-500 to-indigo-600' },
+    { id: 'scifi', name: '科幻未來', icon: _react2.default.createElement(_lucidereact.Rocket, { className: "w-4 h-4" ,} ), color: 'from-purple-600 to-blue-500' },
+    { id: 'fairytale', name: '童話寓言', icon: _react2.default.createElement(_lucidereact.Heart, { className: "w-4 h-4" ,} ), color: 'from-pink-500 to-rose-400' },
+    { id: 'mystery', name: '懸疑解謎', icon: _react2.default.createElement(_lucidereact.Ghost, { className: "w-4 h-4" ,} ), color: 'from-slate-700 to-slate-900' },
+  ];
+
+  const generateStoryDraft = () => {
+    if (!character.name || !character.role) {
+      alert("請先填寫主角名字和身份，AI 才能幫你構思故事喔！");
+      return;
+    }
+
+    setIsGenerating(true);
+    
+    setTimeout(() => {
+      const mainTrait = character.traits[0] || "獨特";
+      const secondTrait = character.traits[1] || "神祕";
+      const topStat = [...character.stats].sort((a, b) => b.A - a.A)[0].subject;
+      
+      const templates = {
+        fantasy: {
+          beginning: `在被遺忘的艾爾德蘭大陸，${character.name} 是一名平凡卻懷抱夢想的 ${character.role}。雖然生活平淡，但 ${character.name} 那份 ${mainTrait} 的特質，讓周圍的人都感覺到他註定不凡。`,
+          middle: `某天，古老的邪惡力量甦醒，威脅著村莊。${character.name} 必須前往幽暗森林尋找傳說中的聖物。這段旅程考驗著他的${topStat}，而他憑藉著 ${secondTrait} 的智慧，躲過了一次又一次的埋伏。`,
+          climax: `在巨龍的巢穴中，${character.name} 面對著最終的試煉。他深吸一口氣，將全身的${topStat}發揮到極致，在那關鍵的一刻，一道金光閃過，他成功擊碎了黑暗核心。`,
+          end: `和平重新降臨大地。${character.name} 回到了家鄉，雖然他依然是那位 ${character.role}，但他的傳奇故事已經在酒館中傳唱開來，成為了勇氣與 ${mainTrait} 的象徵。`
+        },
+        scifi: {
+          beginning: `西元 2342 年，新東京市的霓虹燈永不熄滅。${character.name} 是一名穿梭在摩天大樓間的 ${character.role}，以 ${mainTrait} 的行事風格在地下世界聞名。`,
+          middle: `一個加密的數據硬碟意外落入 ${character.name} 手中，裡面隱藏著足以毀滅星系的秘密。面對企業殺手的追捕，${character.name} 展現了驚人的${topStat}，在虛擬與現實的邊緣不斷試探。`,
+          climax: `在軌道電梯的最頂端，${character.name} 必須在 30 秒內破解防火牆。儘管壓力巨大，他那 ${secondTrait} 的性格讓他保持冷靜，最終在最後一秒成功將真相上傳至全星際網路。`,
+          end: `體制崩塌了，自由的種子重新萌芽。${character.name} 消失在人群中，但他作為 ${character.role} 的身影，永遠留在那些追求真相的人心中。`
+        },
+        fairytale: {
+          beginning: `很久很久以前，在一座會唱歌的森林裡，住著一位可愛的 ${character.role}，名字叫 ${character.name}。他最喜歡幫助別人，大家都說他是一個 ${mainTrait} 的好孩子。`,
+          middle: `有一天，森林裡的泉水突然乾涸了。${character.name} 決定去尋找原因。一路上，他遇到了受傷的小鳥和迷路的老奶奶，他用 ${secondTrait} 的耐心幫助了他們，也因此獲得了通往山頂的線索。`,
+          climax: `原來是一塊大石頭擋住了水源。${character.name} 雖然力氣不大，但他運用了過人的${topStat}，想出了一個巧妙的辦法，利用槓桿原理移開了石頭。`,
+          end: `泉水叮咚響起，森林恢復了生機。${character.name} 明白了一個道理：只要有 ${mainTrait} 的心和智慧，再大的困難都能克服。從此，他過著幸福快樂的日子。`
+        },
+        mystery: {
+          beginning: `霧氣瀰漫的倫敦街頭，${character.name} 坐在搖曳的燈火下。作為一名頂尖的 ${character.role}，他那 ${mainTrait} 的觀察力從未失手。`,
+          middle: `一起離奇的密室失蹤案擺在了他的辦公桌上。所有的線索都指向一個不可能的地點。${character.name} 運用他卓越的${topStat}，在雜亂無章的證據中尋找那一絲被忽略的真相。`,
+          climax: `在鐘樓的頂層，真相大白。兇手竟然就是最不可能的那個人。面對威脅，${character.name} 憑藉著 ${secondTrait} 的冷靜，佈下了一個完美的陷阱，讓罪犯無所遁形。`,
+          end: `正義得到了伸張。${character.name} 默默收起菸斗，消失在濃霧中。對他來說，這只是作為 ${character.role} 的又一個平凡夜晚。`
+        }
+      };
+
+      const selectedTemplate = templates[genre] || templates.fantasy;
+      setCharacter(prev => ({ ...prev, story: selectedTemplate }));
+      setIsGenerating(false);
+      setStep(3); 
+    }, 1500);
+  };
+
+  const handleStatChange = (index, val) => {
+    const newStats = [...character.stats];
+    newStats[index].A = parseInt(val);
+    setCharacter({ ...character, stats: newStats });
+  };
+
+  const toggleTrait = (trait) => {
+    const newTraits = character.traits.includes(trait)
+      ? character.traits.filter(t => t !== trait)
+      : character.traits.length < 3 ? [...character.traits, trait] : character.traits;
+    setCharacter({ ...character, traits: newTraits });
+  };
+
+  const currentGenre = genres.find(g => g.id === genre);
+
+  return (
+    _react2.default.createElement('div', { className: "min-h-screen bg-slate-50 font-sans text-slate-800 pb-12 selection:bg-indigo-100"     ,}
+      /* 導覽列 */
+      , _react2.default.createElement('nav', { className: "bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-30 print:hidden border-b border-slate-100"        ,}
+        , _react2.default.createElement('div', { className: "max-w-5xl mx-auto px-6 py-4 flex justify-between items-center"      ,}
+          , _react2.default.createElement('div', { className: "flex items-center gap-3 group cursor-pointer"    , onClick: () => setStep(1),}
+            , _react2.default.createElement('div', { className: "bg-indigo-600 p-2 rounded-xl group-hover:rotate-12 transition-transform shadow-lg shadow-indigo-200"      ,}
+              , _react2.default.createElement(_lucidereact.Wand2, { className: "w-5 h-5 text-white"  ,} )
+            )
+            , _react2.default.createElement('h1', { className: "text-xl font-black tracking-tight text-slate-800"   ,}, "AI Story Workshop"  )
+          )
+          , _react2.default.createElement('div', { className: "flex gap-3" ,}
+            , [1, 2, 3, 4].map(i => (
+              _react2.default.createElement('div', { 
+                key: i, 
+                className: `h-2 rounded-full transition-all duration-500 ${step === i ? 'w-8 bg-indigo-600' : step > i ? 'w-4 bg-indigo-300' : 'w-4 bg-slate-200'}`,} 
+              )
+            ))
+          )
+        )
+      )
+
+      , _react2.default.createElement('main', { className: "max-w-5xl mx-auto px-6 mt-10"   ,}
+        , _react2.default.createElement(_framermotion.AnimatePresence, { mode: "wait",}
+          /* 第一步：角色設定 */
+          , step === 1 && (
+            _react2.default.createElement(_framermotion.motion.div, { 
+              key: "s1", 
+              initial: { opacity: 0, x: 20 }, 
+              animate: { opacity: 1, x: 0 }, 
+              exit: { opacity: 0, x: -20 }, 
+              className: "space-y-8",}
+
+              , _react2.default.createElement('div', { className: "bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100"       ,}
+                , _react2.default.createElement('div', { className: "flex items-center gap-4 mb-8"   ,}
+                  , _react2.default.createElement('div', { className: "p-3 bg-indigo-50 rounded-2xl text-indigo-600"   ,}
+                    , _react2.default.createElement(_lucidereact.User, { className: "w-6 h-6" ,} )
+                  )
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('h2', { className: "text-2xl font-black text-slate-800"  ,}, "1. 創造你的主角" )
+                    , _react2.default.createElement('p', { className: "text-slate-400 text-sm" ,}, "賦予你的角色靈魂與性格")
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-2 gap-8 mb-10"    ,}
+                  , _react2.default.createElement('div', { className: "space-y-2",}
+                    , _react2.default.createElement('label', { className: "text-sm font-bold text-slate-500 ml-1"   ,}, "主角名字")
+                    , _react2.default.createElement('input', { 
+                      className: "w-full p-4 bg-slate-50 border-2 border-transparent focus:border-indigo-400 focus:bg-white rounded-2xl outline-none transition-all text-lg font-medium shadow-inner"            , 
+                      placeholder: "例如：亞瑟", 
+                      value: character.name, 
+                      onChange: (e) => setCharacter({...character, name: e.target.value}),} 
+                    )
+                  )
+                  , _react2.default.createElement('div', { className: "space-y-2",}
+                    , _react2.default.createElement('label', { className: "text-sm font-bold text-slate-500 ml-1"   ,}, "身份職業")
+                    , _react2.default.createElement('input', { 
+                      className: "w-full p-4 bg-slate-50 border-2 border-transparent focus:border-indigo-400 focus:bg-white rounded-2xl outline-none transition-all text-lg font-medium shadow-inner"            , 
+                      placeholder: "例如：星際探險家", 
+                      value: character.role, 
+                      onChange: (e) => setCharacter({...character, role: e.target.value}),} 
+                    )
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "space-y-4",}
+                  , _react2.default.createElement('label', { className: "block text-sm font-bold text-slate-500 ml-1"    ,}, "性格特質 (最多選 3 個)"   )
+                  , _react2.default.createElement('div', { className: "flex flex-wrap gap-2"  ,}
+                    , traitOptions.map(t => (
+                      _react2.default.createElement('button', { 
+                        key: t, 
+                        onClick: () => toggleTrait(t), 
+                        className: `px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-300 ${
+                          character.traits.includes(t) 
+                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 -translate-y-1' 
+                            : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                        }`,}
+
+                        , t
+                      )
+                    ))
+                  )
+                )
+              )
+
+              , _react2.default.createElement('div', { className: "bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100"       ,}
+                , _react2.default.createElement('div', { className: "flex items-center gap-4 mb-8"   ,}
+                  , _react2.default.createElement('div', { className: "p-3 bg-amber-50 rounded-2xl text-amber-600"   ,}
+                    , _react2.default.createElement(_lucidereact.Book, { className: "w-6 h-6" ,} )
+                  )
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('h2', { className: "text-2xl font-black text-slate-800"  ,}, "故事類型")
+                    , _react2.default.createElement('p', { className: "text-slate-400 text-sm" ,}, "這將決定 AI 生成故事的基調"  )
+                  )
+                )
+                , _react2.default.createElement('div', { className: "grid grid-cols-2 md:grid-cols-4 gap-4"   ,}
+                  , genres.map(g => (
+                    _react2.default.createElement('button', {
+                      key: g.id,
+                      onClick: () => setGenre(g.id),
+                      className: `p-4 rounded-3xl border-2 transition-all flex flex-col items-center gap-3 ${
+                        genre === g.id 
+                          ? 'border-indigo-500 bg-indigo-50/50 text-indigo-700' 
+                          : 'border-slate-100 bg-white text-slate-400 hover:border-slate-200'
+                      }`,}
+
+                      , _react2.default.createElement('div', { className: `p-3 rounded-2xl bg-gradient-to-br ${g.color} text-white shadow-md`,}
+                        , g.icon
+                      )
+                      , _react2.default.createElement('span', { className: "font-bold text-sm" ,}, g.name)
+                    )
+                  ))
+                )
+              )
+            )
+          )
+
+          /* 第二步：能力設定 */
+          , step === 2 && (
+            _react2.default.createElement(_framermotion.motion.div, { 
+              key: "s2", 
+              initial: { opacity: 0, x: 20 }, 
+              animate: { opacity: 1, x: 0 }, 
+              exit: { opacity: 0, x: -20 }, 
+              className: "bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100"       ,}
+
+              , _react2.default.createElement('div', { className: "flex items-center gap-4 mb-10"   ,}
+                , _react2.default.createElement('div', { className: "p-3 bg-indigo-50 rounded-2xl text-indigo-600"   ,}
+                  , _react2.default.createElement(_lucidereact.Palette, { className: "w-6 h-6" ,} )
+                )
+                , _react2.default.createElement('div', null
+                  , _react2.default.createElement('h2', { className: "text-2xl font-black text-slate-800"  ,}, "2. 設定能力值" )
+                  , _react2.default.createElement('p', { className: "text-slate-400 text-sm" ,}, "調整雷達圖，定義角色的強項與弱點")
+                )
+              )
+
+              , _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-2 gap-12 items-center"    ,}
+                , _react2.default.createElement('div', { className: "space-y-8",}
+                  , character.stats.map((s, i) => (
+                    _react2.default.createElement('div', { key: s.subject, className: "group",}
+                      , _react2.default.createElement('div', { className: "flex justify-between text-xs font-black text-slate-400 mb-3 uppercase tracking-widest"       ,}
+                        , _react2.default.createElement('span', { className: "group-hover:text-indigo-600 transition-colors" ,}, s.subject)
+                        , _react2.default.createElement('span', { className: "text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md"    ,}, s.A)
+                      )
+                      , _react2.default.createElement('input', { 
+                        type: "range", 
+                        className: "w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600"      , 
+                        value: s.A, 
+                        onChange: (e) => handleStatChange(i, e.target.value),} 
+                      )
+                    )
+                  ))
+                )
+                , _react2.default.createElement('div', { className: "h-80 bg-slate-50/50 rounded-[2rem] p-6 border border-slate-100 relative overflow-hidden"       ,}
+                  , _react2.default.createElement('div', { className: "absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent pointer-events-none"     ,} )
+                  , _react2.default.createElement(_recharts.ResponsiveContainer, { width: "100%", height: "100%",}
+                    , _react2.default.createElement(_recharts.RadarChart, { data: character.stats,}
+                      , _react2.default.createElement(_recharts.PolarGrid, { stroke: "#e2e8f0",} )
+                      , _react2.default.createElement(_recharts.PolarAngleAxis, { dataKey: "subject", tick: { fill: '#64748b', fontSize: 13, fontWeight: 'bold' },} )
+                      , _react2.default.createElement(_recharts.PolarRadiusAxis, { angle: 30, domain: [0, 100], tick: false, axisLine: false,} )
+                      , _react2.default.createElement(_recharts.Radar, { 
+                        dataKey: "A", 
+                        stroke: "#6366f1", 
+                        strokeWidth: 3,
+                        fill: "#6366f1", 
+                        fillOpacity: 0.4, 
+                        animationDuration: 1000,}
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+
+          /* 第三步：撰寫內容 */
+          , step === 3 && (
+            _react2.default.createElement(_framermotion.motion.div, { 
+              key: "s3", 
+              initial: { opacity: 0, x: 20 }, 
+              animate: { opacity: 1, x: 0 }, 
+              exit: { opacity: 0, x: -20 }, 
+              className: "bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100"       ,}
+
+              , _react2.default.createElement('div', { className: "flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10"       ,}
+                , _react2.default.createElement('div', { className: "flex items-center gap-4"  ,}
+                  , _react2.default.createElement('div', { className: "p-3 bg-indigo-50 rounded-2xl text-indigo-600"   ,}
+                    , _react2.default.createElement(_lucidereact.BookOpen, { className: "w-6 h-6" ,} )
+                  )
+                  , _react2.default.createElement('div', null
+                    , _react2.default.createElement('h2', { className: "text-2xl font-black text-slate-800"  ,}, "3. 故事內容" )
+                    , _react2.default.createElement('p', { className: "text-slate-400 text-sm" ,}, "編輯你的傳奇篇章")
+                  )
+                )
+                , _react2.default.createElement('button', { 
+                  onClick: generateStoryDraft, 
+                  disabled: isGenerating, 
+                  className: `flex items-center gap-2 px-6 py-3 rounded-2xl font-bold transition-all disabled:opacity-50 shadow-lg ${
+                    isGenerating ? 'bg-slate-100 text-slate-400' : 'bg-amber-500 text-white hover:bg-amber-600 hover:shadow-amber-200'
+                  }`,}
+
+                  , isGenerating ? _react2.default.createElement(_lucidereact.Loader2, { className: "w-5 h-5 animate-spin"  ,} ) : _react2.default.createElement(_lucidereact.Sparkles, { className: "w-5 h-5" ,} )
+                  , character.story.beginning ? '重新生成草稿' : 'AI 生成草稿'
+                )
+              )
+
+              , _react2.default.createElement('div', { className: "grid grid-cols-1 gap-8"  ,}
+                , [
+                  { id: 'beginning', label: '起：冒險序幕', icon: '🌱' },
+                  { id: 'middle', label: '承：未知挑戰', icon: '⛰️' },
+                  { id: 'climax', label: '轉：命運高潮', icon: '⚡' },
+                  { id: 'end', label: '合：傳奇終章', icon: '🏆' }
+                ].map((part) => (
+                  _react2.default.createElement('div', { key: part.id, className: "group",}
+                    , _react2.default.createElement('label', { className: "flex items-center gap-2 text-sm font-black text-slate-400 mb-3 uppercase tracking-widest group-focus-within:text-indigo-600 transition-colors"          ,}
+                      , _react2.default.createElement('span', null, part.icon), " " , part.label
+                    )
+                    , _react2.default.createElement('textarea', { 
+                      className: "w-full p-6 bg-slate-50 border-2 border-transparent focus:border-indigo-400 focus:bg-white rounded-[1.5rem] outline-none transition-all h-40 resize-none text-lg leading-relaxed shadow-inner"              , 
+                      placeholder: `在這裡寫下故事的${part.label.split('：')[1]}...`,
+                      value: character.story[part.id], 
+                      onChange: (e) => setCharacter({...character, story: { ...character.story, [part.id]: e.target.value }}),} 
+                    )
+                  )
+                ))
+              )
+            )
+          )
+
+          /* 第四步：展現整篇故事 */
+          , step === 4 && (
+            _react2.default.createElement(_framermotion.motion.div, { 
+              key: "s4", 
+              initial: { opacity: 0, scale: 0.95 }, 
+              animate: { opacity: 1, scale: 1 }, 
+              className: "space-y-10 print:m-0" ,}
+
+              /* 故事封面感展示區 */
+              , _react2.default.createElement('div', { className: "bg-white rounded-[3.5rem] shadow-2xl overflow-hidden border border-slate-100 relative"      ,}
+                , _react2.default.createElement('div', { className: `h-64 bg-gradient-to-r ${currentGenre.color} p-12 text-white flex justify-between items-end relative overflow-hidden`,}
+                  , _react2.default.createElement('div', { className: "absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"         ,} )
+                  , _react2.default.createElement('div', { className: "relative z-10" ,}
+                    , _react2.default.createElement('p', { className: "text-white/70 font-black tracking-[0.3em] mb-3 uppercase text-sm"     ,}, currentGenre.name, " · Adventure Story"   )
+                    , _react2.default.createElement('h2', { className: "text-5xl md:text-6xl font-black drop-shadow-md"   ,}, "《", character.name, " 的傳奇》" )
+                  )
+                  , _react2.default.createElement('div', { className: "hidden md:block relative z-10 opacity-20"    ,}
+                    , _react2.default.cloneElement(currentGenre.icon, { className: "w-32 h-32" })
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "p-8 md:p-16" ,}
+                  /* 角色檔案摘要 */
+                  , _react2.default.createElement('div', { className: "grid grid-cols-1 lg:grid-cols-3 gap-16 mb-20 pb-16 border-b border-slate-100"       ,}
+                    , _react2.default.createElement('div', { className: "lg:col-span-1 space-y-8" ,}
+                      , _react2.default.createElement('div', { className: "bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 text-center relative group"       ,}
+                        , _react2.default.createElement('div', { className: "w-24 h-24 bg-white rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-slate-200 group-hover:scale-110 transition-transform duration-500"             ,}
+                          , _react2.default.createElement(_lucidereact.User, { className: "w-12 h-12 text-indigo-600"  ,} )
+                        )
+                        , _react2.default.createElement('h3', { className: "text-2xl font-black text-slate-800"  ,}, character.name)
+                        , _react2.default.createElement('p', { className: "text-indigo-500 font-bold text-base mb-6"   ,}, character.role)
+                        , _react2.default.createElement('div', { className: "flex flex-wrap justify-center gap-2"   ,}
+                          , character.traits.map(t => (
+                            _react2.default.createElement('span', { key: t, className: "px-3 py-1.5 bg-white text-xs font-black rounded-xl border border-slate-200 shadow-sm text-slate-500"         ,}, "#", t)
+                          ))
+                        )
+                      )
+                      , _react2.default.createElement('div', { className: "h-56 bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm"      ,}
+                        , _react2.default.createElement(_recharts.ResponsiveContainer, { width: "100%", height: "100%",}
+                          , _react2.default.createElement(_recharts.RadarChart, { data: character.stats,}
+                            , _react2.default.createElement(_recharts.PolarGrid, { stroke: "#f1f5f9",} )
+                            , _react2.default.createElement(_recharts.PolarAngleAxis, { dataKey: "subject", tick: { fill: '#94a3b8', fontSize: 11, fontWeight: 'bold' },} )
+                            , _react2.default.createElement(_recharts.Radar, { dataKey: "A", stroke: "#6366f1", fill: "#6366f1", fillOpacity: 0.3,} )
+                          )
+                        )
+                      )
+                    )
+
+                    , _react2.default.createElement('div', { className: "lg:col-span-2 space-y-12" ,}
+                      , _react2.default.createElement('div', { className: "relative",}
+                        , _react2.default.createElement(_lucidereact.Quote, { className: "absolute -left-10 -top-6 w-16 h-16 text-indigo-100/80 -z-0"      ,} )
+                        , _react2.default.createElement('div', { className: "relative z-10" ,}
+                          , _react2.default.createElement('h4', { className: "text-indigo-600 font-black text-xs mb-6 flex items-center gap-3 tracking-[0.2em] uppercase"        ,}
+                            , _react2.default.createElement('span', { className: "w-12 h-1 bg-indigo-100 rounded-full"   ,}), " Chapter 01"
+                          )
+                          , _react2.default.createElement('p', { className: "text-2xl text-slate-700 leading-[1.8] font-medium italic"    ,}
+                            , character.story.beginning || "（尚未填寫內容）"
+                          )
+                        )
+                      )
+
+                      , _react2.default.createElement('div', { className: "relative",}
+                        , _react2.default.createElement('h4', { className: "text-indigo-600 font-black text-xs mb-6 flex items-center gap-3 tracking-[0.2em] uppercase"        ,}
+                          , _react2.default.createElement('span', { className: "w-12 h-1 bg-indigo-100 rounded-full"   ,}), " Chapter 02"
+                        )
+                        , _react2.default.createElement('p', { className: "text-2xl text-slate-700 leading-[1.8] font-medium"   ,}
+                          , character.story.middle || "（尚未填寫內容）"
+                        )
+                      )
+                    )
+                  )
+
+                  , _react2.default.createElement('div', { className: "grid grid-cols-1 lg:grid-cols-2 gap-16"   ,}
+                    , _react2.default.createElement('div', { className: "bg-indigo-50/30 p-10 md:p-12 rounded-[3rem] border border-indigo-100/50 relative overflow-hidden"       ,}
+                      , _react2.default.createElement('div', { className: "absolute top-0 right-0 p-4 opacity-10"    ,}
+                        , _react2.default.createElement(_lucidereact.Sparkles, { className: "w-20 h-20 text-indigo-600"  ,} )
+                      )
+                      , _react2.default.createElement('h4', { className: "text-indigo-600 font-black text-xs mb-6 flex items-center gap-3 tracking-[0.2em] uppercase"        ,}
+                        , _react2.default.createElement('span', { className: "w-12 h-1 bg-indigo-200 rounded-full"   ,}), " Chapter 03"
+                      )
+                      , _react2.default.createElement('p', { className: "text-2xl text-slate-800 leading-[1.8] font-black"   ,}
+                        , character.story.climax || "（尚未填寫內容）"
+                      )
+                    )
+                    , _react2.default.createElement('div', { className: "p-10 md:p-12" ,}
+                      , _react2.default.createElement('h4', { className: "text-indigo-600 font-black text-xs mb-6 flex items-center gap-3 tracking-[0.2em] uppercase"        ,}
+                        , _react2.default.createElement('span', { className: "w-12 h-1 bg-indigo-100 rounded-full"   ,}), " The End"
+                      )
+                      , _react2.default.createElement('p', { className: "text-2xl text-slate-600 leading-[1.8] font-medium italic opacity-80"     ,}
+                        , character.story.end || "（尚未填寫內容）"
+                      )
+                    )
+                  )
+                )
+
+                , _react2.default.createElement('div', { className: "bg-slate-50/80 backdrop-blur p-8 text-center border-t border-slate-100 print:hidden"      ,}
+                  , _react2.default.createElement('p', { className: "text-slate-400 text-sm font-bold tracking-widest uppercase"    ,}, "—— 本故事由 "
+                      , character.name || '無名英雄', " 的創作者 於 AI 工作坊 完成 ——"
+                  )
+                )
+              )
+
+              /* 操作按鈕 */
+              , _react2.default.createElement('div', { className: "flex flex-col sm:flex-row gap-4 justify-center items-center print:hidden pb-10"       ,}
+                , _react2.default.createElement('button', { 
+                  onClick: () => window.print(), 
+                  className: "group flex items-center justify-center gap-3 bg-slate-900 text-white px-10 py-5 rounded-[2rem] font-black hover:bg-black shadow-2xl transition-all hover:-translate-y-1 active:translate-y-0"               ,}
+
+                  , _react2.default.createElement(_lucidereact.Printer, { className: "w-5 h-5 group-hover:rotate-12 transition-transform"   ,} ), " 下載 PDF 故事書"
+                )
+                , _react2.default.createElement('button', { 
+                  onClick: () => {
+                    setStep(1);
+                    setCharacter({
+                      ...character,
+                      story: { beginning: '', middle: '', climax: '', end: '' }
+                    });
+                  }, 
+                  className: "flex items-center justify-center gap-3 bg-white text-slate-600 px-10 py-5 rounded-[2rem] font-black border-2 border-slate-100 hover:bg-slate-50 hover:border-slate-200 transition-all"              ,}
+
+                  , _react2.default.createElement(_lucidereact.Book, { className: "w-5 h-5" ,} ), " 創作新故事"
+                )
+              )
+            )
+          )
+        )
+
+        /* 下方控制列 */
+        , step < 4 && (
+          _react2.default.createElement('div', { className: "flex justify-between items-center mt-12 mb-20 print:hidden"     ,}
+            , _react2.default.createElement('button', { 
+              onClick: () => setStep(Math.max(1, step - 1)), 
+              className: `flex items-center gap-2 font-black text-sm tracking-widest uppercase transition-all ${step === 1 ? 'opacity-0 pointer-events-none' : 'text-slate-400 hover:text-indigo-600'}`,}
+
+              , _react2.default.createElement(_lucidereact.ChevronLeft, { className: "w-5 h-5" ,} ), " Back"
+            )
+            , _react2.default.createElement('button', { 
+              onClick: () => setStep(step + 1), 
+              className: "group bg-indigo-600 text-white px-12 py-5 rounded-[2rem] font-black shadow-xl shadow-indigo-200 flex items-center gap-3 hover:bg-indigo-700 hover:-translate-y-1 transition-all active:translate-y-0"               ,}
+
+              , step === 3 ? '完成並展現故事' : '下一步'
+              , _react2.default.createElement(_lucidereact.ChevronRight, { className: "w-5 h-5 group-hover:translate-x-1 transition-transform"   ,} )
+            )
+          )
+        )
+      )
+
+      , _react2.default.createElement('style', { dangerouslySetInnerHTML: { __html: `
+        @media print {
+          nav, button, .print\\:hidden { display: none !important; }
+          body { background: white; padding: 0; }
+          main { margin: 0; max-width: 100%; }
+          .shadow-2xl, .shadow-xl, .shadow-lg { box-shadow: none !important; }
+          .rounded-\\[3\\.5rem\\], .rounded-\\[2\\.5rem\\] { border-radius: 1rem !important; }
+          .bg-white { border: 1px solid #eee !important; }
+        }
+        input[type="range"]::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          height: 20px;
+          width: 20px;
+          border-radius: 50%;
+          background: #4f46e5;
+          cursor: pointer;
+          box-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+          border: 3px solid white;
+        }
+      `},} )
+    )
+  );
+};
+
+exports. default = CharacterStoryApp;
+
+</script></head>
+  <body>
+  
+
+<div id="preview-app"></div></body></html>
